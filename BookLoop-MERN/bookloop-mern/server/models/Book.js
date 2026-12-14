@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const bookSchema = new mongoose.Schema({title:{type:String,required:true,trim:true},author:{type:String,required:true,trim:true},category:{type:String,default:'Fiction'},condition:{type:String,default:'Good'},listing_type:{type:String,enum:['both','exchange','rent'],default:'both'},rental_price:{type:Number,default:0,min:0},cover_url:{type:String,default:''},description:{type:String,default:''},availability:{type:String,enum:['available','unavailable'],default:'available'},owner_id:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true}},{timestamps:true});
+export default mongoose.model('Book',bookSchema);
